@@ -73,13 +73,21 @@ def create_picture():
     if not new_picture:
         return {"Message":"Picture is not valid"}, 422
     
+    # != for value checks, not is for reference and location check
+    
     try:
-        
-        data.append(new_picture)
-    except NameError:
-        return {"Message":"Data not defined"},500
+        for picture in data:
+            if picture["id"] == new_picture["id"]:
+                    return {"Message":f"picture with id {picture['id']} already present"}, 302         
 
-    return 
+        
+
+ 
+        data.append(new_picture)
+    except NameError:  
+        return {"Message":"Data not defined"},500    
+
+    return new_picture,201
 
 ######################################################################
 # UPDATE A PICTURE
