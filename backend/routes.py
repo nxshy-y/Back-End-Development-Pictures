@@ -35,7 +35,16 @@ def count():
 ######################################################################
 @app.route("/picture", methods=["GET"])
 def get_pictures():
-    pass
+    # urls in list called data
+    try:
+        if len(data) > 0 or data:
+            return jsonify(data)
+        else:   
+            return {"Message":"Data is empty"},404
+
+    except NameError:
+        return {"Message":"Data does not exist"},500
+    
 
 ######################################################################
 # GET A PICTURE
@@ -44,7 +53,13 @@ def get_pictures():
 
 @app.route("/picture/<int:id>", methods=["GET"])
 def get_picture_by_id(id):
-    pass
+
+    for picture in data:
+
+        if picture["id"] == id:
+            return jsonify(picture), 200
+        
+    return {"Message":"Picture does not exist"}, 404
 
 
 ######################################################################
@@ -68,4 +83,11 @@ def update_picture(id):
 ######################################################################
 @app.route("/picture/<int:id>", methods=["DELETE"])
 def delete_picture(id):
-    pass
+    
+    for picture in data:
+
+        if picture["id"] == id:
+            data.pop(id)
+            return {"message":"Picture deleted"}, 200
+    
+    return {"message":"Picture does not exist"}, 500
