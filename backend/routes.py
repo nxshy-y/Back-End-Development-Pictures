@@ -108,6 +108,6 @@ def delete_picture(id):
 
         if picture["id"] == id:
             data.pop(id)
-            return {"message":"Picture deleted"}, 200
+            return {}, HTTP_204_NO_CONTENT
     
-    return {"message":"Picture does not exist"}, 500
+    return {"message":"Picture does not exist"}, 404

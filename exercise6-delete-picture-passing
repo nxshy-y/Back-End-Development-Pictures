@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+collecting ... collected 11 items / 10 deselected / 1 selected
+
+tests/test_api.py::test_delete_picture_by_id FAILED
+
+=================================== FAILURES ===================================
+__________________________ test_delete_picture_by_id ___________________________
+
+client = <FlaskClient <Flask 'backend'>>
+
+    def test_delete_picture_by_id(client):
+        res = client.get("/count")
+>       assert res.json['length'] == 11
+E       assert 10 == 11
+
+tests/test_api.py:78: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_api.py::test_delete_picture_by_id - assert 10 == 11
+======================= 1 failed, 10 deselected in 0.08s =======================
