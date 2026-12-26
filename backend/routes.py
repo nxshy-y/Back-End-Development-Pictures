@@ -67,7 +67,19 @@ def get_picture_by_id(id):
 ######################################################################
 @app.route("/picture", methods=["POST"])
 def create_picture():
-    pass
+
+    new_picture = request.get_json()
+
+    if not new_picture:
+        return {"Message":"Picture is not valid"}, 422
+    
+    try:
+        
+        data.append(new_picture)
+    except NameError:
+        return {"Message":"Data not defined"},500
+
+    return 
 
 ######################################################################
 # UPDATE A PICTURE
