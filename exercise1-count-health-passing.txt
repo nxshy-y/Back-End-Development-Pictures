@@ -1,0 +1,10 @@
+(venv) theia:project$ pytest -k 'test_health or test_count' >> exercise1-count-health-passing.txt
+============================= test session starts ==============================
+platform linux -- Python 3.9.25, pytest-8.4.2, pluggy-1.6.0
+rootdir: /home/project
+plugins: Faker-37.12.0
+collected 11 items / 9 deselected / 2 selected
+
+Back-End-Development-Pictures/tests/test_api.py ..                       [100%]
+
+======================= 2 passed, 9 deselected in 0.20s ========================
